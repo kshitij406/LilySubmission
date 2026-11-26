@@ -28,11 +28,24 @@ app.add_middleware(
 
 FAILURE_RATE = 0.3
 
-
+# Making sure that the entered medicines have the right shape
 def _load_medicines():
-    with open("data.json") as meds:
+    with open("data.json", "r") as meds:
         data = json.load(meds)
-    return data["medicines"]
+    medicines = []
+    for medicine in data["medicines"]:
+        try:
+            if (medicine["name"] in ("", None))  :
+                medicine["name"] = "unknown"
+                medicines.append(medicine)
+            elif (not medicine["price"]) :
+                medicine["price"] = "unknown"
+                medicines.append(medicine)
+            else:
+                medicines.append(medicine)
+        except KeyError:
+            medicines.append("Incomplete Information")
+    return medicines
 
 
 @app.get("/medicines")

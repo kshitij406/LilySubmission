@@ -31,6 +31,12 @@ const errorEl = document.getElementById("error");
  */
 async function fetchMedicines() {
     // TODO: fetch(`${BASE_URL}/medicines`), check response.ok, return the data.
+    const response = await fetch(`${BASE_URL}/medicines`)
+    new Error()
+    if (response.ok)
+        return response
+    else
+        return Error("Http Error")
 }
 
 /**
@@ -43,6 +49,17 @@ function renderMedicines(data) {
     // TODO: build a table (the .results styles expect a <table>), iterate the
     // records, and render each row safely. Use the .invalid class to flag bad
     // values if you like.
+    return(
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Price</th>
+                </tr>
+            </thead>
+        </table>
+    );
+    
 }
 
 /**
@@ -53,14 +70,26 @@ function renderMedicines(data) {
  */
 async function fetchUnreliable() {
     // TODO: implement the retry loop here.
+    const tries = 5;
+    while(tries > 5){
+        const response = await fetch(`${BASE_URL}/medicines/unreliable`)
+        if (response.ok)
+            return response
+        tries--;
+        return Error("Trouble fetching try again")
+    }
+        
+    return Error("Trouble fetching medicines")
 }
 
 // ---- Button wiring (already works - no need to change) ----
 document.getElementById("load-medicines").addEventListener("click", async () => {
     // TODO: call fetchMedicines() then renderMedicines(data),
     // showing #loading and clearing #error appropriately.
+    fetchMedicines();
 });
 
 document.getElementById("load-unreliable").addEventListener("click", async () => {
     // TODO: call fetchUnreliable().
+    fetchUnreliable();
 });
